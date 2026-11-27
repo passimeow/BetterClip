@@ -248,8 +248,9 @@ WPARAM = ctypes.c_size_t
 LPARAM = ctypes.c_ssize_t
 ULONG_PTR = ctypes.c_size_t
 
-WNDPROC = ctypes.WINFUNCTYPE(LRESULT, wintypes.HWND, wintypes.UINT, WPARAM, LPARAM)
-HOOKPROC = ctypes.WINFUNCTYPE(LRESULT, ctypes.c_int, WPARAM, LPARAM)
+_WIN_CALLBACK = getattr(ctypes, "WINFUNCTYPE", ctypes.CFUNCTYPE)
+WNDPROC = _WIN_CALLBACK(LRESULT, wintypes.HWND, wintypes.UINT, WPARAM, LPARAM)
+HOOKPROC = _WIN_CALLBACK(LRESULT, ctypes.c_int, WPARAM, LPARAM)
 
 
 class KBDLLHOOKSTRUCT(ctypes.Structure):

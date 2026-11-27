@@ -9,6 +9,7 @@ from pathlib import Path
 from betterclip.config import (
     AppConfig,
     HotkeySpec,
+    default_paste_modifiers,
     format_hotkey,
     load_config,
     parse_hotkey,
@@ -76,7 +77,7 @@ class TestConfig(unittest.TestCase):
     def test_app_config_clamping_and_corrupt_json_fallback(self) -> None:
         cfg = AppConfig(slot_count=99, paste_modifiers="INVALID", toggle_popup_hotkey="BAD")
         self.assertEqual(cfg.slot_count, 9)
-        self.assertIn("Ctrl", cfg.paste_modifiers)
+        self.assertEqual(cfg.paste_modifiers, default_paste_modifiers())
 
         with tempfile.TemporaryDirectory() as tmp:
             corrupt = Path(tmp) / "config.json"
