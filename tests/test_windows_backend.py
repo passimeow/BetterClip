@@ -43,6 +43,7 @@ class TestWindowsMapping(unittest.TestCase):
         self.assertEqual(mods4, MOD_ALT | MOD_NOREPEAT)
         self.assertEqual(vk4, 0x7B)
 
+    @unittest.skipUnless(sys.platform == "win32", "Win32 LLP64 ABI struct sizes only apply on Windows")
     def test_win32_struct_sizes_match_abi(self) -> None:
         if ctypes.sizeof(ctypes.c_void_p) == 8:
             self.assertEqual(ctypes.sizeof(INPUT), 40)
