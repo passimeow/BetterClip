@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.build_venv/
+.build_venv_macos/
+.test_tmp/
+.diag_tmp/
+build/
+dist/
+packaging/assets/
+*.egg-info/

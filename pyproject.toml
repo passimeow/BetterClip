@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "betterclip"
+version = "1.0.0"
+description = "Multi-slot plain-text clipboard manager with instant paste hotkeys and programmable text shortcuts."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+macos = [
+    "pyobjc-framework-Cocoa>=10.0; sys_platform == 'darwin'",
+    "pyobjc-framework-Quartz>=10.0; sys_platform == 'darwin'",
+    "pyobjc-framework-ApplicationServices>=10.0; sys_platform == 'darwin'",
+]
+build = [
+    "pyinstaller>=6.0",
+]
+
+[project.gui-scripts]
+betterclip = "betterclip.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["betterclip*"]
