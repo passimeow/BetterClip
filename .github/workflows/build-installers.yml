@@ -94,5 +94,5 @@ jobs:
             gh release create "$TAG" release-assets/* \
               --repo "$REPO" \
               --title "BetterClip $TAG" \
-              --notes "Automated Windows (.exe) and macOS (.dmg) installers for BetterClip $TAG."
+              --generate-notes
           fi
